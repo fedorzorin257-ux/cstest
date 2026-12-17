@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>CSTEST — Premium Cases</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--line:#30291d;--gold:#e4bd70;--muted:#96918a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#332515 0,transparent 45%),var(--bg);color:#f4f0e9;font:15px Inter,system-ui,Arial,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1100px)/2))}
+.logo{font-size:23px;font-weight:950;letter-spacing:3px}.logo span,.gold{color:var(--gold)}.balance{border:1px solid var(--line);padding:10px 14px;border-radius:9px;color:var(--gold);font-weight:800}
+nav{display:flex;gap:7px;max-width:1100px;margin:18px auto;padding:0 16px;flex-wrap:wrap}
+nav button,.btn{border:1px solid var(--line);border-radius:8px;padding:11px 16px;background:#171615;color:#c9c1b4;font-weight:750}
+nav button.active,.btn{background:linear-gradient(110deg,#b8893f,#f0d18a);color:#17120a;border:0}
+main{max-width:1100px;margin:0 auto;padding:10px 16px 55px}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:900}
+h1{font-size:clamp(30px,6vw,52px);margin:10px 0}h2{font-size:28px;margin:8px 0}.muted{color:var(--muted);line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.panel,.item{background:linear-gradient(145deg,#1b1a18,#111);border:1px solid var(--line);border-radius:13px;padding:18px}
+.case{text-align:center}.caseicon{font-size:74px;margin:12px}.case h3{color:var(--gold);letter-spacing:1px}
+.btn{cursor:pointer;width:100%;margin-top:12px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.tabs{display:none}.tabs.active{display:block}.goldline{height:1px;background:linear-gradient(90deg,transparent,#b98d48,transparent);margin:17px 0}
+.result{display:none;text-align:center;padding:20px;margin-top:16px;border:1px solid #b98d48;border-radius:12px;background:#241d12}
+.rarity{font-size:10px;letter-spacing:2px;font-weight:900}.common{color:#aaa}.rare{color:#65aaff}.epic{color:#c18aff}.legend{color:#e9bb60}
+.item{text-align:center}.item .emoji{font-size:42px;margin:12px}.item small{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{text-align:center;color:#777;font-size:11px;padding:28px}
+@media(max-width:500px){header{padding:0 14px}nav button{flex:1;padding:10px 7px;font-size:12px}.panel{padding:14px}}
+</style></head>
+<body>
+<header><div class="logo">CS<span>TEST</span></div><div class="balance">◈ <span id="balance">5000</span> DEMO</div></header>
+<nav><button class="active" data-tab="cases">▣ Кейсы</button><button data-tab="inventory">▤ Инвентарь</button><button data-tab="upgrade">⬆ Апгрейды</button><button data-tab="battles">⚔ Батлы</button></nav>
+<main>
+<section id="cases" class="tabs active"><div class="eyebrow">WELCOME TO CSTEST</div><h1>Открывай. <span class="gold">Собирай.</span> Побеждай.</h1><p class="muted">Бесплатная демоверсия с виртуальными предметами. Без депозитов и вывода денег.</p>
+<div class="grid">
+<div class="panel case"><div class="caseicon">📦</div><h3>STARTER CASE</h3><p class="muted">Начальная коллекция</p><button class="btn" data-case="starter">Открыть бесплатно</button></div>
+<div class="panel case"><div class="caseicon">🗃️</div><h3>GOLD CASE</h3><p class="muted">Золотая коллекция</p><button class="btn" data-case="gold">Открыть бесплатно</button></div>
+<div class="panel case"><div class="caseicon">💎</div><h3>ELITE CASE</h3><p class="muted">Премиальная коллекция</p><button class="btn" data-case="elite">Открыть бесплатно</button></div>
+</div><div id="result" class="result"></div></section>
+<section id="inventory" class="tabs"><div class="eyebrow">YOUR COLLECTION</div><div class="row"><h2>Инвентарь</h2><b class="gold">Предметов: <span id="count">0</span></b></div><div id="items" class="grid"></div><p id="empty" class="muted">Пока пусто. Открой первый кейс!</p></section>
+<section id="upgrade" class="tabs"><div class="eyebrow">COLLECTION CRAFT</div><h2>Апгрейды</h2><p class="muted">Собери три одинаковых предмета, чтобы получить предмет следующего уровня.</p><div id="upgrades" class="grid"></div><p id="upmsg" class="gold"></p></section>
+<section id="battles" class="tabs"><div class="eyebrow">COLLECTION ARENA</div><h2>Батлы</h2><p class="muted">Сравни силу своей коллекции с виртуальным соперником. Предметы не теряются.</p><div class="panel"><div class="row"><div>👤 YOU<br><strong class="gold" id="mypower">0</strong></div><b class="gold">VS</b><div>🤖 BOT<br><strong class="gold" id="botpower">0</strong></div></div><button class="btn" id="battle">Начать батл</button><p id="bresult" class="gold"></p></div></section>
+</main><footer>CSTEST © 2026 · FAN DEMO · NO REAL MONEY</footer>
+<script>
+const catalog={starter:[['Glock-18 | Sand','common','🔫',1],['MP9 | Urban','rare','🔫',2],['AK-47 | Slate','epic','⚔️',3]],gold:[['Desert Eagle | Bronze','rare','🔫',2],['M4A1-S | Golden Coil','epic','⚔️',3],['AWP | Gold Wing','legend','🎯',4]],elite:[['USP-S | Royal','epic','🔫',3],['AK-47 | Golden Crown','legend','⚔️',4],['AWP | Imperial','legend','🎯',5]]};
+const rarity={common:'ОБЫЧНЫЙ',rare:'РЕДКИЙ',epic:'ЭПИЧЕСКИЙ',legend:'ЛЕГЕНДАРНЫЙ'};
+let inventory=[],opened=0;
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabs').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));render()});
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{let arr=catalog[b.dataset.case],it=arr[opened++%arr.length];inventory.push({name:it[0],rarity:it[1],icon:it[2],level:it[3]});$('result').style.display='block';$('result').innerHTML=`<div class="eyebrow">ТВОЙ ПРЕДМЕТ</div><div style="font-size:60px">${it[2]}</div><h2>${it[0]}</h2><b class="rarity ${it[1]}">${rarity[it[1]]}</b><p class="muted">Добавлен в инвентарь</p>`;render()});
+function render(){ $('count').textContent=inventory.length;$('items').innerHTML=inventory.map(x=>`<div class="item"><div class="rarity ${x.rarity}">${rarity[x.rarity]}</div><div class="emoji">${x.icon}</div><b>${x.name}</b><br><small>Уровень ${x.level}</small></div>`).join('');$('empty').style.display=inventory.length?'none':'block';let groups={};inventory.forEach(x=>groups[x.name]=(groups[x.name]||0)+1);let eligible=Object.entries(groups).filter(x=>x[1]>=3);$('upgrades').innerHTML=eligible.length?eligible.map(([n])=>`<div class="item"><b>${n}</b><p class="muted">3 одинаковых → уровень выше</p><button class="btn" data-craft="${n}">Собрать улучшение</button></div>`).join(''):'<p class="muted">Нужно собрать три одинаковых предмета.</p>';document.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{let n=b.dataset.craft,idx=[];inventory.forEach((x,i)=>{if(x.name===n&&idx.length<3)idx.push(i)});if(idx.length<3)return;let old=inventory[idx[0]],level=old.level+1;idx.reverse().forEach(i=>inventory.splice(i,1));inventory.push({name:'Upgrade | '+old.name,rarity:level>=4?'legend':'epic',icon:old.icon,level});$('upmsg').textContent='Улучшение собрано!';render()});let p=inventory.reduce((a,x)=>a+x.level*10,0);$('mypower').textContent=p}
+$('battle').onclick=()=>{let p=inventory.reduce((a,x)=>a+x.level*10,0),bot=inventory.length?Math.max(10,Math.floor(p*.7)):10;$('botpower').textContent=bot;$('bresult').textContent=p>bot?'🏆 Победа! Коллекция сильнее.':p===bot?'Ничья!':'Бот победил. Собери коллекцию и попробуй снова.'};render();
+</script></body></html>
